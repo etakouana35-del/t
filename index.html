@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ets GOOD DAV NET - Générateur IA</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f4f6fb;
+}
+
+header{
+    background:#1266f1;
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.container{
+    max-width:900px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.section{
+    margin-bottom:30px;
+    border:1px solid #e5e7eb;
+    padding:18px;
+    border-radius:10px;
+}
+
+.section h2{
+    margin-top:0;
+    color:#111827;
+}
+
+label{
+    font-weight:bold;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0 15px 0;
+    border-radius:8px;
+    border:1px solid #cbd5e1;
+}
+
+button{
+    background:#1266f1;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+.result{
+    margin-top:10px;
+    padding:15px;
+    border-radius:10px;
+    background:#f9fafb;
+    border:1px solid #e5e7eb;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    Ets GOOD DAV NET — Génération automatique de contenu & images
+</header>
+
+<div class="container">
+
+    <!-- Générateur de contenu -->
+    <div class="section">
+        <h2>📝 Génération automatique de contenu</h2>
+
+        <label>Sujet</label>
+        <input id="topic" placeholder="Ex : Marketing digital, Boutique en ligne, Education...">
+
+        <button onclick="generateText()">Générer le contenu</button>
+
+        <div id="textResult" class="result"></div>
+    </div>
+
+    <!-- Générateur d'image -->
+    <div class="section">
+        <h2>🖼 Génération automatique d’images (simple)</h2>
+
+        <label>Titre de l’image</label>
+        <input id="imageText" placeholder="Ex : Ordinateur, Business, Education...">
+
+        <button onclick="generateImage()">Générer l’image</button>
+
+        <div class="result">
+            <img id="preview" style="max-width:100%; border-radius:10px;">
+        </div>
+    </div>
+
+</div>
+
+<script>
+// --- Génération de texte simple ---
+function generateText(){
+    let topic = document.getElementById("topic").value;
+
+    if(topic.trim() === ""){
+        document.getElementById("textResult").innerHTML = "👉 Entre un sujet d'abord.";
+        return;
+    }
+
+    let text = `
+        <strong>${topic}</strong><br><br>
+        Ets GOOD DAV NET vous propose un contenu de qualité sur : ${topic}. 
+        Notre objectif est d'aider les entreprises et étudiants à mieux comprendre 
+        et utiliser les outils numériques pour réussir leurs projets.
+        <br><br>
+        Nous offrons des conseils, tutoriels et solutions professionnelles
+        pour vous accompagner dans votre développement.
+    `;
+
+    document.getElementById("textResult").innerHTML = text;
+}
+
+// --- Génération d'image simple (placeholder dynamique) ---
+function generateImage(){
+    let text = document.getElementById("imageText").value || "Image";
+
+    let url = `https://via.placeholder.com/800x400.png?text=${encodeURIComponent(text)}+-+Ets+GOOD+DAV+NET`;
+
+    document.getElementById("preview").src = url;
+}
+</script>
+
+</body>
+</html>
